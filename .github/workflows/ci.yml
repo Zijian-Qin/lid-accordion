@@ -10,8 +10,8 @@ permissions:
 
 jobs:
   build-and-test:
-    name: Build & test (macOS 15)
-    runs-on: macos-15
+    name: Build & test (macOS 15 Intel)
+    runs-on: macos-15-intel
     timeout-minutes: 20
 
     steps:
