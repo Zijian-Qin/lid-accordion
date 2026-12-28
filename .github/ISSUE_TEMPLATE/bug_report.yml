@@ -1,0 +1,61 @@
+name: Bug 反馈 / Bug report
+description: 遇到崩溃、无声、传感器读不到或其他异常行为
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填写下面信息，尤其是 Mac 机型和 `hidutil` 输出。
+        提交前请移除序列号、Apple ID、个人路径、令牌等私密信息。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么？
+      description: 请描述你做了什么、期望什么、实际发生了什么（可附截图或录屏）。
+      placeholder: 例如：按住 A 并开合屏幕时没有声音；界面显示「模拟」……
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: 出现问题的模式
+      options:
+        - 真实铰链（界面显示「实时」）
+        - 模拟风箱（右上角双向箭头按钮）
+        - 自动演示
+        - 启动 / 构建 / 安装
+        - 其他 / 不确定
+    validations:
+      required: true
+
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS 版本
+      placeholder: 例如 macOS 27.0.1 (26A434)
+    validations:
+      required: true
+
+  - type: input
+    id: mac-model
+    attributes:
+      label: Mac 机型标识
+      description: 终端运行 `sysctl -n hw.model`，例如 Mac16,12（MacBook Air M4）。
+      placeholder: Mac16,12
+    validations:
+      required: true
+
+  - type: textarea
+    id: hidutil
+    attributes:
+      label: 传感器检测输出（如与真实铰链 / 无声有关）
+      description: 运行 `hidutil list --matching '{"VendorID":0x5ac,"PrimaryUsagePage":32,"PrimaryUsage":138}'` 并粘贴输出；没有 `las` 设备也请说明。
+      render: shell
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 构建方式（`./Scripts/run.sh` / Xcode / 安装版）、是否使用耳机或外接显示器、控制台报错等。

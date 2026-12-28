@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & test (macOS 14)
+    runs-on: macos-14
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Build diagnostic probe
+        run: swift build --product accordion-probe
+
+      - name: Run unit tests
+        run: swift test
+
+      - name: Build the app bundle
+        run: ./Scripts/build_app.sh
+
+      - name: Verify the app bundle
+        run: |
+          test -x "build/手风琴.app/Contents/MacOS/LidAccordion"
+          test -f "build/手风琴.app/Contents/Resources/AppIcon.icns"
+          test -f "build/手风琴.app/Contents/Info.plist"
+          plutil -lint "build/手风琴.app/Contents/Info.plist"

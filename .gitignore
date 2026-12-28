@@ -1,0 +1,11 @@
+.build/
+build/*.app/
+.DS_Store
+*.xcuserstate
+/.swiftpm/
+
+# local debug/screenshot helpers
+build/snapshot-request.json
+build/snapshot-trigger
+__pycache__/
+*.pyc
